@@ -1,0 +1,52 @@
+{
+  "name": "Cloud Gaming",
+  "description": "Research-only screening of interactive cloud gaming network requirements.",
+  "status": "partial_evidence",
+  "executable": false,
+  "requirements": {
+    "min_downlink_mbps": null,
+    "min_uplink_mbps": null,
+    "max_latency_ms": null,
+    "min_reliability": null
+  },
+  "metric_definitions": {
+    "min_downlink_mbps": "Minimum sustained application-relevant downlink throughput in Mbps.",
+    "min_uplink_mbps": "Minimum sustained application-relevant uplink throughput in Mbps.",
+    "max_latency_ms": "Maximum acceptable one-way radio access latency in milliseconds.",
+    "min_reliability": "Minimum scoped packet delivery probability between zero and one."
+  },
+  "application": {
+    "category": "interactive_cloud_gaming",
+    "scope": "Remote rendering and interactive streaming.",
+    "research_only": true
+  },
+  "evidence": [
+    {
+      "title": "GeForce NOW System Requirements",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+      "type": "vendor_documentation",
+      "comparison_eligible": false,
+      "notes": "Application context only. Vendor recommendations are not directly comparable to radio-interface requirements."
+    }
+  ],
+  "missing_evidence": [
+    "Comparable downlink requirement.",
+    "Comparable uplink requirement.",
+    "Comparable one-way radio latency requirement.",
+    "Scoped reliability requirement.",
+    "Evidence of simultaneous achievement."
+  ],
+  "comparison_policy": {
+    "allow_unsupported_pass": false,
+    "unknown_values": "inconclusive",
+    "require_compatible_evidence": true
+  },
+  "limitations": [
+    "Requirements vary with resolution, frame rate, codec and server location.",
+    "End-to-end latency includes more than radio access latency.",
+    "Unknown values are not zero.",
+    "This scenario does not establish real-world feasibility."
+  ],
+  "notes": "Numerical requirements remain unknown until compatible evidence is verified."
+}
