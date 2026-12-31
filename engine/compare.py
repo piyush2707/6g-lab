@@ -1,18 +1,25 @@
-"""Compare application requirements with sourced network evidence."""
+"""Evidence-aware network requirement comparison."""
 
 from dataclasses import dataclass
 from typing import Literal
 
 from engine.models import UseCase
-from engine.profiles import ProfileEvidence
+from engine.profiles import (
+    METRIC_FIELDS,
+    ProfileEvidence,
+)
 
 
 @dataclass(frozen=True)
 class ComparisonResult:
-    """Estimated comparison outcome, not a deployment guarantee."""
+    """Research screening outcome, not a guarantee."""
 
     network: str
-    status: Literal["pass", "fail", "inconclusive"]
+    status: Literal[
+        "pass",
+        "fail",
+        "inconclusive",
+    ]
     failures: tuple[str, ...]
     unknowns: tuple[str, ...]
     is_projection: bool
@@ -22,25 +29,71 @@ class ComparisonResult:
 
     @property
     def passed(self) -> bool:
-        """True only when all modeled requirements are met."""
+        """True only for a supported passing result."""
+
         return self.status == "pass"
+
+
+def _compatibility_gap(
+    profile: ProfileEvidence,
+) -> str:
+    """Explain why a composite PASS is unsupported.
+
+    Individual metric evidence does not establish
+    that every metric can be achieved together.
+
+    The current profile model does not contain an
+    independently validated common operating
+    configuration covering all required metrics.
+    """
+
+    missing = [
+        metric
+        for metric in METRIC_FIELDS
+        if profile.get_metric_evidence(metric)
+        is None
+    ]
+
+    if missing:
+        return (
+            "Evidence compatibility unverified: "
+            "per-metric provenance is missing."
+        )
+
+    return (
+        "Evidence compatibility unverified: "
+        "individual metric values do not establish "
+        "simultaneous achievement under a common "
+        "operating configuration."
+    )
 
 
 def compare_network(
     profile: ProfileEvidence,
     use_case: UseCase,
 ) -> ComparisonResult:
-    """Evaluate known metrics and report missing evidence.
+    """Screen application requirements against evidence.
 
-    Latency is compared as one-way radio delay only.
-    Application-level latency is not evaluated here.
+    Numerical failures take precedence.
+
+    A numerical match alone cannot establish PASS.
+    The current evidence model does not certify
+    simultaneous metric compatibility.
+
+    Latency is one-way radio access latency only.
+    This function does not evaluate application
+    end-to-end latency or operational safety.
     """
 
     if not isinstance(profile, ProfileEvidence):
-        raise TypeError("profile must be ProfileEvidence")
+        raise TypeError(
+            "profile must be ProfileEvidence"
+        )
 
     if not isinstance(use_case, UseCase):
-        raise TypeError("use_case must be UseCase")
+        raise TypeError(
+            "use_case must be UseCase"
+        )
 
     failures = []
     unknowns = []
@@ -73,10 +126,12 @@ def compare_network(
     )
 
     for label, actual, required, operator in checks:
+
         if actual is None:
             unknowns.append(
                 f"{label}: no verified value"
             )
+
             continue
 
         if operator == ">=":
@@ -86,14 +141,22 @@ def compare_network(
 
         if not meets:
             failures.append(
-                f"{label}: {actual} does not meet "
-                f"{operator} {required}"
+                f"{label}: {actual} does not "
+                f"meet {operator} {required}"
             )
+
+    compatibility_gap = _compatibility_gap(
+        profile
+    )
+
+    unknowns.append(compatibility_gap)
 
     if failures:
         status = "fail"
+
     elif unknowns:
         status = "inconclusive"
+
     else:
         status = "pass"
 
@@ -105,7 +168,11 @@ def compare_network(
         is_projection=profile.is_projection,
         evidence_type=profile.evidence_type,
         source=profile.source,
-        notes=profile.notes,
+        notes=(
+            profile.notes
+            + " Composite capability is not "
+            "established by numerical matches alone."
+        ),
     )
 
 
@@ -113,7 +180,7 @@ def compare_all(
     profiles: tuple[ProfileEvidence, ...],
     use_case: UseCase,
 ) -> tuple[ComparisonResult, ...]:
-    """Compare one use case against every supplied profile."""
+    """Screen every supplied network profile."""
 
     return tuple(
         compare_network(profile, use_case)
