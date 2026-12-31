@@ -4,10 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from engine.models import UseCase
-from engine.profiles import (
-    METRIC_FIELDS,
-    ProfileEvidence,
-)
+from engine.profiles import ProfileEvidence
 
 
 @dataclass(frozen=True)
@@ -37,28 +34,7 @@ class ComparisonResult:
 def _compatibility_gap(
     profile: ProfileEvidence,
 ) -> str:
-    """Explain why a composite PASS is unsupported.
-
-    Individual metric evidence does not establish
-    that every metric can be achieved together.
-
-    The current profile model does not contain an
-    independently validated common operating
-    configuration covering all required metrics.
-    """
-
-    missing = [
-        metric
-        for metric in METRIC_FIELDS
-        if profile.get_metric_evidence(metric)
-        is None
-    ]
-
-    if missing:
-        return (
-            "Evidence compatibility unverified: "
-            "per-metric provenance is missing."
-        )
+    """Explain the current evidence limitation."""
 
     return (
         "Evidence compatibility unverified: "
@@ -149,16 +125,12 @@ def compare_network(
         profile
     )
 
-    unknowns.append(compatibility_gap)
-
     if failures:
         status = "fail"
-
-    elif unknowns:
-        status = "inconclusive"
-
     else:
-        status = "pass"
+        # Current profiles do not establish
+        # simultaneous metric compatibility.
+        status = "inconclusive"
 
     return ComparisonResult(
         network=profile.name,
@@ -170,8 +142,8 @@ def compare_network(
         source=profile.source,
         notes=(
             profile.notes
-            + " Composite capability is not "
-            "established by numerical matches alone."
+            + " "
+            + compatibility_gap
         ),
     )
 
