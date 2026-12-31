@@ -1,6 +1,6 @@
 {
   "name": "Drone Fleet",
-  "description": "Civilian UAV fleet connectivity screening using direct stick steering as a reference command-and-control scenario.",
+  "description": "Research-only screening of civilian UAV command-and-control connectivity. Direct stick steering is used as an application-layer reference scenario, not as a universal fleet requirement.",
   "status": "partial_evidence",
   "executable": false,
   "requirements": {
@@ -10,10 +10,10 @@
     "min_reliability": null
   },
   "metric_definitions": {
-    "min_downlink_mbps": "Minimum sustained network throughput toward the UAV, in Mbps.",
-    "min_uplink_mbps": "Minimum sustained network throughput from the UAV, in Mbps.",
-    "max_latency_ms": "Maximum one-way radio access delay, in milliseconds. Not application-layer end-to-end latency.",
-    "min_reliability": "Minimum delivery probability under a defined packet size, deadline and observation method."
+    "min_downlink_mbps": "Verified minimum sustained network throughput toward the UAV in Mbps, with a defined measurement scope.",
+    "min_uplink_mbps": "Verified minimum sustained network throughput from the UAV in Mbps, with a defined measurement scope.",
+    "max_latency_ms": "Maximum one-way radio access delay in milliseconds. Not application-layer end-to-end latency.",
+    "min_reliability": "Minimum radio-link delivery probability under a defined packet size, deadline and measurement method."
   },
   "evidence": [
     {
@@ -23,41 +23,47 @@
       "type": "technical_specification",
       "release": "3GPP Release 17",
       "version": "17.7.0",
+      "section": "7.2",
       "table": "7.2-1",
       "control_mode": "Direct stick steering",
+      "measurement_layer": "application",
+      "direction": "bidirectional",
       "requirements": {
-        "message_interval_ms": 40.0,
-        "end_to_end_latency_ms": 40.0,
-        "reliability": 0.999,
-        "max_uav_ground_speed_kmh": 60.0
+        "typical_message_interval_ms": 40,
+        "end_to_end_latency_ms": 40,
+        "application_message_reliability": 0.999,
+        "max_uav_ground_speed_kmh": 60
       },
-      "finding": "The specification defines command-and-control performance requirements for direct stick steering, including 40 ms end-to-end latency and 99.9% reliability.",
-      "limitation": "Application-layer requirements do not directly establish equivalent one-way radio access delay or radio-link reliability."
-    },
-    {
-      "title": "Support of Uncrewed Aerial Systems connectivity, identification and tracking",
-      "url": "https://www.etsi.org/deliver/etsi_ts/123200_123299/123256/17.09.00_60/ts_123256v170900p.pdf",
-      "publisher": "ETSI / 3GPP",
-      "type": "technical_specification",
-      "release": "3GPP Release 17",
-      "version": "17.9.0",
-      "finding": "Command-and-control communication includes delivery of operational commands and reporting of UAV telemetry.",
-      "limitation": "Architecture and communication definitions do not establish universal per-drone or fleet-wide throughput requirements."
+      "finding": "For direct stick steering, both UAV-terminated and UAV-originated command-and-control messages have a typical message interval of 40 ms, an end-to-end latency requirement of 40 ms and application-message reliability of 99.9%. The listed maximum UAV ground speed is 60 km/h.",
+      "limitation": "These requirements describe application-layer command-and-control communication. They do not directly establish equivalent one-way radio access latency, standalone radio-link reliability, sustained throughput or aggregate fleet capacity.",
+      "comparison_eligible": false
     }
   ],
   "missing_evidence": [
-    "Verified sustained directional downlink requirement per UAV.",
-    "Verified sustained directional uplink requirement per UAV.",
+    "Verified sustained downlink requirement compatible with the network profiles.",
+    "Verified sustained uplink requirement compatible with the network profiles.",
     "Verified maximum one-way radio access delay.",
-    "Verified compatible radio-link reliability threshold.",
-    "Verified aggregate fleet traffic assumptions.",
-    "Verified fleet size and concurrency assumptions."
+    "Verified radio-link reliability under a compatible measurement definition.",
+    "Verified number of simultaneously active UAVs.",
+    "Verified per-UAV and aggregate traffic assumptions.",
+    "Verified traffic concurrency and network resource allocation.",
+    "Verified deployment-specific propagation and coverage assumptions."
   ],
+  "comparison_policy": {
+    "allow_inference": false,
+    "missing_values_are_unknown": true,
+    "application_latency_is_not_radio_latency": true,
+    "application_reliability_is_not_radio_reliability": true,
+    "aggregate_capacity_is_not_per_uav_capacity": true,
+    "incomplete_evidence_status": "inconclusive",
+    "pass_is_not_operational_approval": true
+  },
   "simulation_scope": {
     "included": [
-      "Research evidence for civilian command-and-control connectivity",
-      "Application-layer latency requirements",
-      "Application-layer delivery reliability requirements"
+      "Educational network capability comparison",
+      "Research evidence for civilian UAV connectivity",
+      "Application-layer command-and-control requirements",
+      "Identification of missing connectivity evidence"
     ],
     "excluded": [
       "Autonomous flight control",
@@ -65,8 +71,17 @@
       "Aircraft navigation",
       "Flight authorization",
       "Physical drone control",
+      "Fleet deployment optimization",
       "Operational safety certification"
     ]
   },
-  "safety_notice": "Educational connectivity simulation only. Never use results to operate aircraft, authorize flights, establish safety compliance or replace aviation-grade communication validation."
+  "safety_notice": "Educational connectivity screening only. Never use results to operate aircraft, authorize flights, establish safety compliance or replace aviation-grade communication validation.",
+  "notes": [
+    "Null means unknown or not verified for the required comparison scope, not zero.",
+    "The 3GPP values are standardized application requirements, not measured commercial network performance.",
+    "Different UAV applications and control modes can have different connectivity requirements.",
+    "A single-UAV command-and-control requirement does not establish fleet-wide network capacity.",
+    "Direct stick steering evidence must not be interpreted as a universal requirement for every drone application.",
+    "All network comparisons using this scenario remain inconclusive until compatible requirements are established."
+  ]
 }
