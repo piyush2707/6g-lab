@@ -1,0 +1,56 @@
+{
+  "name": "Cloud Gaming",
+  "description": "Cloud gaming connectivity screening for NVIDIA GeForce NOW at 1080p and 60 FPS on Android.",
+  "status": "partial_evidence",
+  "executable": false,
+  "requirements": {
+    "min_downlink_mbps": 25.0,
+    "min_uplink_mbps": null,
+    "max_latency_ms": null,
+    "min_reliability": null
+  },
+  "metric_definitions": {
+    "min_downlink_mbps": "Minimum published connection bandwidth used as a proxy for downstream video delivery, in Mbps.",
+    "min_uplink_mbps": "Minimum sustained upstream throughput for player input and application traffic, in Mbps.",
+    "max_latency_ms": "Maximum one-way radio access delay, in milliseconds. Not data-center or end-to-end latency.",
+    "min_reliability": "Minimum packet-delivery probability under a defined packet size and deadline."
+  },
+  "evidence": [
+    {
+      "title": "NVIDIA GeForce NOW System Requirements",
+      "url": "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+      "publisher": "NVIDIA",
+      "type": "vendor_requirement",
+      "platform": "Android phone or tablet",
+      "resolution": "1920x1080",
+      "frame_rate_fps": 60,
+      "minimum_connection_mbps": 25.0,
+      "network_latency_less_than_ms": 80.0,
+      "recommended_network_latency_less_than_ms": 40.0,
+      "latency_endpoint": "NVIDIA data center",
+      "finding": "NVIDIA publishes a minimum connection speed of 25 Mbps for 1080p at 60 FPS and requires network latency below 80 ms from its data center.",
+      "limitation": "The published connection speed is used as a downlink proxy. Data-center latency cannot be directly substituted for one-way radio access delay."
+    }
+  ],
+  "missing_evidence": [
+    "Verified minimum directional uplink throughput.",
+    "Verified maximum one-way radio access delay.",
+    "Verified packet-delivery reliability threshold and measurement conditions."
+  ],
+  "simulation_scope": {
+    "included": [
+      "Sourced downstream bandwidth screening"
+    ],
+    "excluded": [
+      "Rendering delay",
+      "Video encoding delay",
+      "Video decoding delay",
+      "Input processing delay",
+      "End-to-end interaction latency",
+      "Jitter",
+      "Frame loss",
+      "Server queueing"
+    ]
+  },
+  "safety_notice": "Research and educational estimates only. A modeled pass does not guarantee playable performance, visual quality or service availability."
+}
