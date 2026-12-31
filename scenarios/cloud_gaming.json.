@@ -1,6 +1,6 @@
 {
   "name": "Cloud Gaming",
-  "description": "Research-only screening of cloud-rendered interactive gaming connectivity. Network requirements depend on resolution, frame rate, codec, bitrate, game architecture and deployment conditions.",
+  "description": "Research-only screening of interactive cloud gaming network requirements.",
   "status": "partial_evidence",
   "executable": false,
   "requirements": {
@@ -10,72 +10,43 @@
     "min_reliability": null
   },
   "metric_definitions": {
-    "min_downlink_mbps": "Verified minimum sustained downlink throughput in Mbps under a defined gaming configuration.",
-    "min_uplink_mbps": "Verified minimum sustained uplink throughput in Mbps under a defined gaming configuration.",
-    "max_latency_ms": "Maximum acceptable one-way radio access delay in milliseconds, not complete gaming end-to-end latency.",
-    "min_reliability": "Minimum radio-link delivery probability under a compatible packet size, deadline and measurement definition."
+    "min_downlink_mbps": "Minimum sustained application-relevant downlink throughput in Mbps.",
+    "min_uplink_mbps": "Minimum sustained application-relevant uplink throughput in Mbps.",
+    "max_latency_ms": "Maximum acceptable one-way radio access latency in milliseconds.",
+    "min_reliability": "Minimum scoped packet delivery probability between zero and one."
+  },
+  "application": {
+    "category": "interactive_cloud_gaming",
+    "scope": "Remote rendering and interactive streaming.",
+    "research_only": true
   },
   "evidence": [
     {
-      "title": "NVIDIA GeForce NOW System Requirements",
-      "url": "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+      "title": "GeForce NOW System Requirements",
       "publisher": "NVIDIA",
-      "type": "vendor_application_requirement",
-      "measurement_layer": "application",
+      "url": "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+      "type": "vendor_documentation",
       "comparison_eligible": false,
-      "scope": "Internet connectivity recommendations for specific cloud gaming configurations.",
-      "limitation": "Application-level connectivity recommendations must not be interpreted as universal one-way radio access requirements or standalone radio-link reliability targets."
+      "notes": "Application context only. Vendor recommendations are not directly comparable to radio-interface requirements."
     }
   ],
   "missing_evidence": [
-    "Verified minimum sustained downlink throughput for a specified configuration.",
-    "Verified minimum sustained uplink throughput for a specified configuration.",
-    "Verified maximum one-way radio access delay.",
-    "Verified radio-link reliability under compatible measurement conditions.",
-    "Verified encoding and decoding delay.",
-    "Verified server processing delay.",
-    "Verified transport network delay.",
-    "Verified frame rate and display resolution.",
-    "Verified bitrate variation and congestion assumptions."
+    "Comparable downlink requirement.",
+    "Comparable uplink requirement.",
+    "Comparable one-way radio latency requirement.",
+    "Scoped reliability requirement.",
+    "Evidence of simultaneous achievement."
   ],
   "comparison_policy": {
-    "allow_inference": false,
-    "missing_values_are_unknown": true,
-    "application_latency_is_not_radio_latency": true,
-    "internet_throughput_is_not_radio_throughput": true,
-    "incomplete_evidence_status": "inconclusive",
-    "pass_is_not_performance_guarantee": true
-  },
-  "simulation_scope": {
-    "included": [
-      "Educational network capability comparison",
-      "Cloud gaming connectivity research",
-      "Identification of missing network evidence",
-      "Application requirement compatibility screening"
-    ],
-    "excluded": [
-      "Actual gameplay performance measurement",
-      "Frame rendering simulation",
-      "Codec performance benchmarking",
-      "Commercial service quality certification",
-      "Real-world latency guarantees"
-    ]
+    "allow_unsupported_pass": false,
+    "unknown_values": "inconclusive",
+    "require_compatible_evidence": true
   },
   "limitations": [
-    "No universal cloud gaming requirements are asserted.",
-    "Gaming performance varies by configuration and provider.",
-    "Application-level internet requirements may include multiple network segments.",
-    "Radio access latency is not equivalent to complete end-to-end gaming latency.",
-    "Standardized network targets are not necessarily achieved deployment measurements.",
-    "Projected 6G capabilities are not measured operational performance.",
-    "Missing requirements must not be interpreted as satisfied."
+    "Requirements vary with resolution, frame rate, codec and server location.",
+    "End-to-end latency includes more than radio access latency.",
+    "Unknown values are not zero.",
+    "This scenario does not establish real-world feasibility."
   ],
-  "notes": [
-    "Null means unknown or not verified for the required comparison scope, not zero.",
-    "Vendor recommendations are configuration-dependent.",
-    "Application evidence is retained separately from comparable network requirements.",
-    "An inconclusive result does not mean cloud gaming is impossible.",
-    "A passing result does not guarantee playable latency, visual quality or frame stability.",
-    "This scenario is intended for telecommunications research and education."
-  ]
+  "notes": "Numerical requirements remain unknown until compatible evidence is verified."
 }
