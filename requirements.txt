@@ -1,0 +1,6 @@
+# 6G Lab
+# Runtime dependencies
+
+# Official Model Context Protocol Python SDK.
+# Keep below v2 because server.py currently uses the v1 FastMCP API.
+mcp>=1.26.0,<2.0.0
