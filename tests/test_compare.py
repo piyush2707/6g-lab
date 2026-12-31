@@ -8,7 +8,7 @@ Run from the repository root:
 These tests validate deterministic behavior.
 
 They do not validate real-world network performance,
-clinical suitability, or the accuracy of future 6G projections.
+clinical suitability, or future 6G projections.
 """
 
 import unittest
@@ -32,7 +32,6 @@ class TestNetworkProfiles(unittest.TestCase):
 
     def test_list_profiles_is_not_empty(self):
         profiles = list_profiles()
-
         self.assertGreater(len(profiles), 0)
 
     def test_profile_lookup_4g(self):
@@ -55,23 +54,34 @@ class TestNetworkProfiles(unittest.TestCase):
 
 
 class TestLatencyCalculations(unittest.TestCase):
-    """Validate mathematical latency transformations."""
+    """Validate modeled latency calculations."""
 
-    def test_round_trip_from_one_way(self):
+    def test_round_trip_symmetric(self):
         self.assertAlmostEqual(
-            round_trip_latency(10.0),
+            round_trip_latency(10.0, 10.0),
             20.0,
         )
 
-    def test_one_way_from_round_trip(self):
+    def test_round_trip_asymmetric(self):
         self.assertAlmostEqual(
-            one_way_latency(20.0),
-            10.0,
+            round_trip_latency(10.0, 15.0),
+            25.0,
+        )
+
+    def test_one_way_components(self):
+        self.assertAlmostEqual(
+            one_way_latency(
+                radio_ms=10.0,
+                transport_ms=5.0,
+                processing_ms=3.0,
+                queueing_ms=2.0,
+            ),
+            20.0,
         )
 
     def test_zero_latency(self):
         self.assertAlmostEqual(
-            round_trip_latency(0.0),
+            round_trip_latency(0.0, 0.0),
             0.0,
         )
 
@@ -82,21 +92,33 @@ class TestLatencyCalculations(unittest.TestCase):
 
     def test_fractional_latency(self):
         self.assertAlmostEqual(
-            round_trip_latency(0.5),
+            round_trip_latency(0.5, 0.5),
             1.0,
         )
 
-    def test_round_trip_conversion_is_reversible(self):
-        original = 12.75
-
-        reconstructed = one_way_latency(
-            round_trip_latency(original)
-        )
-
+    def test_round_trip_direction_order(self):
         self.assertAlmostEqual(
-            reconstructed,
-            original,
+            round_trip_latency(12.75, 8.25),
+            round_trip_latency(8.25, 12.75),
         )
+
+    def test_negative_latency_rejected(self):
+        with self.assertRaises(ValueError):
+            round_trip_latency(-1.0, 10.0)
+
+        with self.assertRaises(ValueError):
+            one_way_latency(-1.0)
+
+    def test_non_finite_latency_rejected(self):
+        with self.assertRaises(ValueError):
+            one_way_latency(float("nan"))
+
+        with self.assertRaises(ValueError):
+            round_trip_latency(1.0, float("inf"))
+
+    def test_boolean_latency_rejected(self):
+        with self.assertRaises(ValueError):
+            one_way_latency(True)
 
 
 if __name__ == "__main__":
