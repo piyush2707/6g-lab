@@ -1,56 +1,108 @@
 {
+  "id": "cloud_gaming",
   "name": "Cloud Gaming",
-  "description": "Cloud gaming connectivity screening for NVIDIA GeForce NOW at 1080p and 60 FPS on Android.",
-  "status": "partial_evidence",
-  "executable": false,
+  "category": "interactive_entertainment",
+  "status": "experimental",
+  "evidence_type": "application_requirement",
+  "description": "A hypothetical cloud gaming application exploring bandwidth, communication delay and interactive streaming requirements across network generations.",
+  "application": {
+    "type": "interactive_video_streaming",
+    "resolution": "1080p",
+    "target_frame_rate_fps": 60,
+    "configuration_status": "illustrative",
+    "operational_use": false
+  },
   "requirements": {
-    "min_downlink_mbps": 25.0,
-    "min_uplink_mbps": null,
-    "max_latency_ms": null,
-    "min_reliability": null
+    "downlink_mbps": null,
+    "uplink_mbps": null,
+    "latency_ms": null,
+    "reliability": null
   },
-  "metric_definitions": {
-    "min_downlink_mbps": "Minimum published connection bandwidth used as a proxy for downstream video delivery, in Mbps.",
-    "min_uplink_mbps": "Minimum sustained upstream throughput for player input and application traffic, in Mbps.",
-    "max_latency_ms": "Maximum one-way radio access delay, in milliseconds. Not data-center or end-to-end latency.",
-    "min_reliability": "Minimum packet-delivery probability under a defined packet size and deadline."
+  "requirement_definitions": {
+    "downlink_mbps": {
+      "description": "Required downstream connection capacity for receiving the encoded game video and associated data.",
+      "status": "unknown",
+      "reason": "A provider-specific connection requirement must be verified for the selected streaming configuration."
+    },
+    "uplink_mbps": {
+      "description": "Required upstream connection capacity for player input and other transmitted application data.",
+      "status": "unknown",
+      "reason": "No independently verified uplink requirement has been established for this scenario."
+    },
+    "latency_ms": {
+      "description": "Application-specific communication delay requirement.",
+      "status": "unknown",
+      "reason": "Published cloud gaming guidance commonly describes client-to-server latency. A compatible one-way network requirement has not been established."
+    },
+    "reliability": {
+      "description": "Required probability of successful communication under explicitly defined conditions.",
+      "status": "unknown",
+      "reason": "No compatible packet size, delivery deadline, measurement boundary and success criterion have been established."
+    }
   },
+  "research_considerations": [
+    "Video stream bitrate",
+    "Available downlink capacity",
+    "Uplink capacity",
+    "One-way communication latency",
+    "Round-trip latency",
+    "Input-to-display latency",
+    "Latency variation",
+    "Packet loss",
+    "Frame delivery stability",
+    "Video encoding delay",
+    "Video decoding delay",
+    "Server processing delay",
+    "Network congestion",
+    "Adaptive video streaming"
+  ],
   "evidence": [
     {
-      "title": "NVIDIA GeForce NOW System Requirements",
+      "organization": "NVIDIA",
+      "document": "GeForce NOW System Requirements",
+      "title": "GeForce NOW System Requirements",
       "url": "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
-      "publisher": "NVIDIA",
-      "type": "vendor_requirement",
-      "platform": "Android phone or tablet",
-      "resolution": "1920x1080",
-      "frame_rate_fps": 60,
-      "minimum_connection_mbps": 25.0,
-      "network_latency_less_than_ms": 80.0,
-      "recommended_network_latency_less_than_ms": 40.0,
-      "latency_endpoint": "NVIDIA data center",
-      "finding": "NVIDIA publishes a minimum connection speed of 25 Mbps for 1080p at 60 FPS and requires network latency below 80 ms from its data center.",
-      "limitation": "The published connection speed is used as a downlink proxy. Data-center latency cannot be directly substituted for one-way radio access delay."
+      "classification": "application_reference",
+      "scope": "Provider-specific connection and latency guidance. Individual numerical requirements must be independently verified against the selected resolution and frame rate before use."
+    },
+    {
+      "organization": "ITU-R",
+      "document": "Recommendation ITU-R M.2160-0",
+      "title": "Framework and overall objectives of the future development of IMT for 2030 and beyond",
+      "url": "https://www.itu.int/rec/R-REC-M.2160-0-202311-I/en",
+      "classification": "research_context",
+      "scope": "Future mobile network capabilities and application research context. Does not establish a specific cloud gaming service requirement."
     }
   ],
-  "missing_evidence": [
-    "Verified minimum directional uplink throughput.",
-    "Verified maximum one-way radio access delay.",
-    "Verified packet-delivery reliability threshold and measurement conditions."
+  "assumptions": [],
+  "limitations": [
+    "The selected resolution and frame rate describe an illustrative application configuration.",
+    "No verified numerical connection requirements are asserted in this revision.",
+    "Video bitrate is not necessarily identical to minimum required connection capacity.",
+    "Download capacity alone does not establish interactive gaming performance.",
+    "One-way latency must not be confused with round-trip latency.",
+    "Radio-interface latency is not equivalent to complete input-to-display latency.",
+    "Packet reliability is not equivalent to uninterrupted video playback.",
+    "Cloud gaming requirements vary by provider, configuration and application.",
+    "Standardized network targets are not necessarily measured deployment performance.",
+    "Projected 6G capabilities are not measured operational performance.",
+    "Missing requirements must not be interpreted as satisfied."
   ],
-  "simulation_scope": {
-    "included": [
-      "Sourced downstream bandwidth screening"
-    ],
-    "excluded": [
-      "Rendering delay",
-      "Video encoding delay",
-      "Video decoding delay",
-      "Input processing delay",
-      "End-to-end interaction latency",
-      "Jitter",
-      "Frame loss",
-      "Server queueing"
-    ]
+  "safety": {
+    "level": "non_safety_critical",
+    "research_only": true,
+    "clinical_validation": false,
+    "regulatory_approval": false,
+    "real_world_operation_authorized": false,
+    "notice": "This scenario is intended for conceptual network research and educational comparison. It does not certify the quality, availability or suitability of any commercial cloud gaming service."
   },
-  "safety_notice": "Research and educational estimates only. A modeled pass does not guarantee playable performance, visual quality or service availability."
+  "comparison_policy": {
+    "allow_unknown_requirements": true,
+    "infer_missing_values": false,
+    "assume_unknown_values_pass": false,
+    "distinguish_metric_scope": true,
+    "distinguish_radio_and_end_to_end": true,
+    "allow_operational_conclusions": false
+  },
+  "version": "0.1.0"
 }
