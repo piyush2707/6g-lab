@@ -1,0 +1,72 @@
+{
+  "name": "Drone Fleet",
+  "description": "Civilian UAV fleet connectivity screening using direct stick steering as a reference command-and-control scenario.",
+  "status": "partial_evidence",
+  "executable": false,
+  "requirements": {
+    "min_downlink_mbps": null,
+    "min_uplink_mbps": null,
+    "max_latency_ms": null,
+    "min_reliability": null
+  },
+  "metric_definitions": {
+    "min_downlink_mbps": "Minimum sustained network throughput toward the UAV, in Mbps.",
+    "min_uplink_mbps": "Minimum sustained network throughput from the UAV, in Mbps.",
+    "max_latency_ms": "Maximum one-way radio access delay, in milliseconds. Not application-layer end-to-end latency.",
+    "min_reliability": "Minimum delivery probability under a defined packet size, deadline and observation method."
+  },
+  "evidence": [
+    {
+      "title": "Unmanned Aerial System support in 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/122100_122199/122125/17.07.00_60/ts_122125v170700p.pdf",
+      "publisher": "ETSI / 3GPP",
+      "type": "technical_specification",
+      "release": "3GPP Release 17",
+      "version": "17.7.0",
+      "table": "7.2-1",
+      "control_mode": "Direct stick steering",
+      "requirements": {
+        "message_interval_ms": 40.0,
+        "end_to_end_latency_ms": 40.0,
+        "reliability": 0.999,
+        "max_uav_ground_speed_kmh": 60.0
+      },
+      "finding": "The specification defines command-and-control performance requirements for direct stick steering, including 40 ms end-to-end latency and 99.9% reliability.",
+      "limitation": "Application-layer requirements do not directly establish equivalent one-way radio access delay or radio-link reliability."
+    },
+    {
+      "title": "Support of Uncrewed Aerial Systems connectivity, identification and tracking",
+      "url": "https://www.etsi.org/deliver/etsi_ts/123200_123299/123256/17.09.00_60/ts_123256v170900p.pdf",
+      "publisher": "ETSI / 3GPP",
+      "type": "technical_specification",
+      "release": "3GPP Release 17",
+      "version": "17.9.0",
+      "finding": "Command-and-control communication includes delivery of operational commands and reporting of UAV telemetry.",
+      "limitation": "Architecture and communication definitions do not establish universal per-drone or fleet-wide throughput requirements."
+    }
+  ],
+  "missing_evidence": [
+    "Verified sustained directional downlink requirement per UAV.",
+    "Verified sustained directional uplink requirement per UAV.",
+    "Verified maximum one-way radio access delay.",
+    "Verified compatible radio-link reliability threshold.",
+    "Verified aggregate fleet traffic assumptions.",
+    "Verified fleet size and concurrency assumptions."
+  ],
+  "simulation_scope": {
+    "included": [
+      "Research evidence for civilian command-and-control connectivity",
+      "Application-layer latency requirements",
+      "Application-layer delivery reliability requirements"
+    ],
+    "excluded": [
+      "Autonomous flight control",
+      "Collision avoidance",
+      "Aircraft navigation",
+      "Flight authorization",
+      "Physical drone control",
+      "Operational safety certification"
+    ]
+  },
+  "safety_notice": "Educational connectivity simulation only. Never use results to operate aircraft, authorize flights, establish safety compliance or replace aviation-grade communication validation."
+}
