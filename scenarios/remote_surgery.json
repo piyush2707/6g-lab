@@ -1,0 +1,48 @@
+{
+  "name": "Remote Surgery",
+  "description": "Experimental remote robotic surgery connectivity screening. Not a clinical safety assessment.",
+  "status": "research_only",
+  "executable": false,
+  "requirements": {
+    "min_downlink_mbps": null,
+    "min_uplink_mbps": null,
+    "max_latency_ms": null,
+    "min_reliability": null
+  },
+  "metric_definitions": {
+    "min_downlink_mbps": "Minimum sustained throughput toward the evaluated application endpoint, in Mbps.",
+    "min_uplink_mbps": "Minimum sustained throughput from the evaluated application endpoint, in Mbps.",
+    "max_latency_ms": "Maximum one-way radio access delay, in milliseconds. Not end-to-end or round-trip latency.",
+    "min_reliability": "Minimum probability of successful delivery under an explicitly defined packet size, deadline and observation method."
+  },
+  "evidence": [
+    {
+      "title": "Tele-assessment of bandwidth limitation for remote robotics surgery",
+      "url": "https://doi.org/10.1007/s00595-022-02497-5",
+      "type": "experimental_study",
+      "finding": "A particular hinotori robotic surgery configuration required communication bandwidth of at least 150 Mbps. Video compression affected performance.",
+      "limitation": "The abstract does not establish separate downlink and uplink requirements compatible with this model."
+    },
+    {
+      "title": "Remote telesurgery in humans: a systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9923406/",
+      "type": "systematic_review",
+      "finding": "Reported signal latency varied substantially across human telesurgery studies, and a universally acceptable safe latency was not established.",
+      "limitation": "Reported signal latency cannot automatically be interpreted as one-way radio access delay."
+    },
+    {
+      "title": "Expert Consensus-Based Technical Guidelines for Remote Robotic-Assisted Surgery and Procedures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12282566/",
+      "type": "expert_consensus",
+      "finding": "Surgical-grade networks require specified performance, bidirectional connectivity, monitoring, reliability and redundancy.",
+      "limitation": "Use-case-specific guarantees cannot be reduced to one universal threshold."
+    }
+  ],
+  "missing_evidence": [
+    "Verified directional sustained downlink requirement.",
+    "Verified directional sustained uplink requirement.",
+    "Verified maximum one-way radio access delay.",
+    "Verified packet-delivery reliability definition and threshold."
+  ],
+  "safety_notice": "Research and educational simulation only. Never use results for clinical decisions, patient treatment, surgical deployment or safety certification."
+}
