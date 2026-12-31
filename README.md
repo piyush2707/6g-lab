@@ -6,6 +6,8 @@
 
 An open-source MCP server that checks app requirements against 4G, 5G and projected 6G, and says so when the evidence isn't there.
 
+![6G Lab comparing one app's needs across 4G, 5G and 6G](docs/6g-lab-hero.svg)
+
 [![Tests](https://github.com/piyush2707/6g-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/piyush2707/6g-lab/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-streamable%20HTTP-6E56CF)
