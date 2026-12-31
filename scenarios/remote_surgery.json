@@ -1,48 +1,101 @@
 {
+  "id": "remote_surgery",
   "name": "Remote Surgery",
-  "description": "Experimental remote robotic surgery connectivity screening. Not a clinical safety assessment.",
-  "status": "research_only",
-  "executable": false,
+  "category": "healthcare_research",
+  "status": "experimental",
+  "evidence_type": "application_requirement",
+  "description": "A hypothetical research scenario exploring communication requirements for a remotely controlled robotic surgical application.",
+  "application": {
+    "type": "interactive_robotic_teleoperation",
+    "environment": "hypothetical_clinical_research",
+    "safety_critical": true,
+    "operational_use": false
+  },
   "requirements": {
-    "min_downlink_mbps": null,
-    "min_uplink_mbps": null,
-    "max_latency_ms": null,
-    "min_reliability": null
+    "downlink_mbps": null,
+    "uplink_mbps": null,
+    "latency_ms": null,
+    "reliability": null
   },
-  "metric_definitions": {
-    "min_downlink_mbps": "Minimum sustained throughput toward the evaluated application endpoint, in Mbps.",
-    "min_uplink_mbps": "Minimum sustained throughput from the evaluated application endpoint, in Mbps.",
-    "max_latency_ms": "Maximum one-way radio access delay, in milliseconds. Not end-to-end or round-trip latency.",
-    "min_reliability": "Minimum probability of successful delivery under an explicitly defined packet size, deadline and observation method."
+  "requirement_definitions": {
+    "downlink_mbps": {
+      "description": "Required communication capacity toward the receiving endpoint.",
+      "status": "unknown",
+      "reason": "No single configuration-independent throughput requirement has been established."
+    },
+    "uplink_mbps": {
+      "description": "Required communication capacity toward the remote endpoint.",
+      "status": "unknown",
+      "reason": "Depends on video, telemetry, sensing and application architecture."
+    },
+    "latency_ms": {
+      "description": "Application-specific communication delay requirement.",
+      "status": "unknown",
+      "reason": "Published requirements vary by procedure, control architecture, measurement boundary and clinical context. No universal value is assigned."
+    },
+    "reliability": {
+      "description": "Required probability of successful communication under explicitly defined conditions.",
+      "status": "unknown",
+      "reason": "A comparable packet size, delivery deadline, measurement boundary and failure definition have not been established for this scenario."
+    }
   },
+  "research_considerations": [
+    "End-to-end latency",
+    "Round-trip communication delay",
+    "Latency variation",
+    "Packet loss",
+    "Communication reliability",
+    "Video transmission",
+    "Haptic feedback",
+    "Control-loop stability",
+    "Failure recovery",
+    "Redundant communication paths",
+    "Clinical validation"
+  ],
   "evidence": [
     {
-      "title": "Tele-assessment of bandwidth limitation for remote robotics surgery",
-      "url": "https://doi.org/10.1007/s00595-022-02497-5",
-      "type": "experimental_study",
-      "finding": "A particular hinotori robotic surgery configuration required communication bandwidth of at least 150 Mbps. Video compression affected performance.",
-      "limitation": "The abstract does not establish separate downlink and uplink requirements compatible with this model."
+      "organization": "ITU-R",
+      "document": "Recommendation ITU-R M.2160-0",
+      "title": "Framework and overall objectives of the future development of IMT for 2030 and beyond",
+      "url": "https://www.itu.int/rec/R-REC-M.2160-0-202311-I/en",
+      "classification": "research_context",
+      "scope": "Future IMT capabilities and application research context. Does not establish clinical safety or a universal remote-surgery requirement."
     },
     {
-      "title": "Remote telesurgery in humans: a systematic review",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9923406/",
-      "type": "systematic_review",
-      "finding": "Reported signal latency varied substantially across human telesurgery studies, and a universally acceptable safe latency was not established.",
-      "limitation": "Reported signal latency cannot automatically be interpreted as one-way radio access delay."
-    },
-    {
-      "title": "Expert Consensus-Based Technical Guidelines for Remote Robotic-Assisted Surgery and Procedures",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12282566/",
-      "type": "expert_consensus",
-      "finding": "Surgical-grade networks require specified performance, bidirectional connectivity, monitoring, reliability and redundancy.",
-      "limitation": "Use-case-specific guarantees cannot be reduced to one universal threshold."
+      "organization": "ITU-R",
+      "document": "Report ITU-R M.2410-0",
+      "title": "Minimum requirements related to technical performance for IMT-2020 radio interface(s)",
+      "url": "https://www.itu.int/pub/R-REP-M.2410-2017",
+      "classification": "technical_evaluation_context",
+      "scope": "Radio-interface performance requirements. Does not establish complete end-to-end surgical system performance."
     }
   ],
-  "missing_evidence": [
-    "Verified directional sustained downlink requirement.",
-    "Verified directional sustained uplink requirement.",
-    "Verified maximum one-way radio access delay.",
-    "Verified packet-delivery reliability definition and threshold."
+  "assumptions": [],
+  "limitations": [
+    "No universal numerical application requirements are asserted.",
+    "Radio-interface latency is not equivalent to complete end-to-end surgical latency.",
+    "Packet delivery reliability is not equivalent to clinical safety.",
+    "Network availability is not equivalent to successful surgical operation.",
+    "Standardized targets are not necessarily achieved deployment measurements.",
+    "Projected 6G capabilities are not measured operational 6G performance.",
+    "Results depend on the application architecture and evidence definitions.",
+    "Missing requirements must not be interpreted as satisfied."
   ],
-  "safety_notice": "Research and educational simulation only. Never use results for clinical decisions, patient treatment, surgical deployment or safety certification."
+  "safety": {
+    "level": "safety_critical",
+    "research_only": true,
+    "clinical_validation": false,
+    "regulatory_approval": false,
+    "real_world_operation_authorized": false,
+    "notice": "This scenario is for conceptual telecommunications research only. It must not be used to assess, authorize, certify or operate a real surgical system."
+  },
+  "comparison_policy": {
+    "allow_unknown_requirements": true,
+    "infer_missing_values": false,
+    "assume_unknown_values_pass": false,
+    "distinguish_metric_scope": true,
+    "distinguish_radio_and_end_to_end": true,
+    "allow_operational_conclusions": false
+  },
+  "version": "0.1.0"
 }
